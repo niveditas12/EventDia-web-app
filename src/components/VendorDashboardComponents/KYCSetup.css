@@ -1,0 +1,706 @@
+.kyc-container {
+  padding: 30px;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+.kyc-header {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.kyc-header h2 {
+  margin: 0;
+  color: #333;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.kyc-form {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.kyc-form-section {
+  margin-bottom: 40px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #eaeef2;
+}
+
+.kyc-form-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.kyc-form-section h3 {
+  margin: 0 0 20px 0;
+  color: #2c3e50;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.kyc-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.kyc-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.kyc-form-group label {
+  margin-bottom: 8px;
+  color: #4a5568;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.kyc-required {
+  color: #e53e3e;
+  margin-left: 4px;
+}
+
+.kyc-form-group select,
+.kyc-form-group input {
+  padding: 12px 16px;
+  border: 1px solid #d0d7dd;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #2d3748;
+  background: white;
+  transition: border-color 0.2s;
+}
+
+.kyc-form-group select:focus,
+.kyc-form-group input:focus {
+  outline: none;
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(49,130,206,0.1);
+}
+
+.kyc-form-group select.kyc-error,
+.kyc-form-group input.kyc-error {
+  border-color: #e53e3e;
+}
+
+.kyc-error-message {
+  color: #e53e3e;
+  font-size: 12px;
+  margin-top: 6px;
+  display: block !important;
+}
+
+.kyc-upload-info {
+  color: #718096;
+  font-size: 14px;
+  margin: -10px 0 20px 0;
+  padding: 12px 16px;
+  background: #f7fafc;
+  border-radius: 6px;
+  border-left: 3px solid #3182ce;
+}
+
+.kyc-upload-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.kyc-upload-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.kyc-upload-group label {
+  margin-bottom: 8px;
+  color: #4a5568;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.kyc-upload-area {
+  border: 2px dashed #cbd5e0;
+  border-radius: 8px;
+  background: #f7fafc;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 200px;
+}
+
+.kyc-upload-area:hover:not(.kyc-has-preview) {
+  border-color: #3182ce;
+  background: #ebf8ff;
+}
+
+.kyc-upload-area.kyc-dragover {
+  border-color: #3182ce;
+  background: #bee3f8;
+}
+
+/* Error state for upload area */
+.kyc-upload-area.kyc-error {
+  border-color: #e53e3e !important;
+  background-color: #fff5f5;
+}
+
+.kyc-upload-area.kyc-error .kyc-upload-icon {
+  color: #e53e3e;
+}
+
+.kyc-upload-area.kyc-error .kyc-upload-content p,
+.kyc-upload-area.kyc-error .kyc-upload-content span {
+  color: #e53e3e;
+}
+
+.kyc-upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  padding: 20px;
+  text-align: center;
+}
+
+.kyc-upload-icon {
+  font-size: 40px;
+  color: #a0aec0;
+  margin-bottom: 12px;
+}
+
+.kyc-upload-content p {
+  margin: 0 0 8px 0;
+  color: #4a5568;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.kyc-upload-content span {
+  color: #718096;
+  font-size: 12px;
+}
+
+.kyc-preview-container {
+  padding: 16px;
+}
+
+.kyc-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.kyc-preview-header span {
+  color: #4a5568;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.kyc-change-btn {
+  background: none;
+  border: none;
+  color: #3182ce;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.kyc-change-btn:hover {
+  text-decoration: underline;
+}
+
+.kyc-preview-image {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.kyc-preview-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kyc-remove-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #e53e3e;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.kyc-preview-image:hover .kyc-remove-btn {
+  opacity: 1;
+}
+
+.kyc-remove-btn:hover {
+  background: #c53030;
+}
+
+.kyc-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid #eaeef2;
+}
+
+.kyc-submit-btn,
+.kyc-cancel-btn {
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.kyc-submit-btn {
+  background: #3182ce;
+  color: white;
+}
+
+.kyc-submit-btn:hover {
+  background: #2c5282;
+}
+
+.kyc-cancel-btn {
+  background: white;
+  color: #4a5568;
+  border: 1px solid #cbd5e0;
+}
+
+.kyc-cancel-btn:hover {
+  background: #f7fafc;
+}
+
+/* Success Message */
+.kyc-success {
+  background: white;
+  padding: 60px 40px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.kyc-success-icon {
+  width: 64px;
+  height: 64px;
+  background: #38a169;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 20px;
+}
+
+.kyc-success h3 {
+  color: #2d3748;
+  margin: 0 0 12px 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.kyc-success p {
+  color: #718096;
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.kyc-verification-note {
+  color: #4a5568 !important;
+  font-weight: 500;
+  margin-top: 16px !important;
+}
+
+/* Optional field style */
+.kyc-optional {
+  color: #6c757d;
+  font-size: 12px;
+  font-weight: normal;
+  margin-left: 4px;
+}
+
+/* API Error Message */
+.kyc-api-error-message {
+  background: #fff5f5;
+  color: #e53e3e;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border-left: 3px solid #e53e3e;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kyc-api-error-message .kyc-error-icon {
+  background: #e53e3e;
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.kyc-submit-btn:disabled,
+.kyc-cancel-btn:disabled,
+.kyc-change-btn:disabled,
+.kyc-remove-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== NEW STYLES FOR KYC STATUS CARDS (WITH KYC PREFIX) ===== */
+
+/* KYC Status Cards Container */
+.kyc-status-card {
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  max-width: 100%;
+  margin: 0 auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Status Card Variants */
+.kyc-status-card.kyc-pending {
+  border-left: 4px solid #f59e0b;
+}
+
+.kyc-status-card.kyc-verified {
+  border-left: 4px solid #10b981;
+}
+
+.kyc-status-card.kyc-rejected {
+  border-left: 4px solid #ef4444;
+}
+
+/* Status Icons */
+.kyc-status-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.kyc-status-icon.kyc-verified-icon {
+  width: 64px;
+  height: 64px;
+  background: #10b981;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 16px;
+}
+
+.kyc-status-icon.kyc-rejected-icon {
+  width: 64px;
+  height: 64px;
+  background: #ef4444;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 16px;
+}
+
+/* Status Card Typography */
+.kyc-status-card h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.kyc-status-message {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.kyc-info-message {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 24px;
+}
+
+/* Status Details Section */
+.kyc-status-details {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 24px 0;
+  text-align: left;
+}
+
+/* Status Badge */
+.kyc-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.kyc-badge-label {
+  font-weight: 500;
+  color: #666;
+}
+
+.kyc-badge-value {
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+}
+
+.kyc-pending-badge {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Notification Info */
+.kyc-notification-info {
+  margin-top: 12px;
+}
+
+.kyc-notification-title {
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.kyc-notification-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.kyc-notification-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  color: #666;
+}
+
+/* Benefits Section for Verified Status */
+.kyc-status-benefits {
+  background: #f0fdf4;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 24px 0;
+  text-align: left;
+}
+
+.kyc-benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  color: #166534;
+}
+
+.kyc-benefit-icon {
+  color: #10b981;
+  font-weight: bold;
+}
+
+/* Rejection Details */
+.kyc-rejection-details {
+  background: #fef2f2;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 24px 0;
+  text-align: left;
+}
+
+.kyc-rejection-label {
+  font-weight: 600;
+  color: #991b1b;
+  margin-bottom: 8px;
+}
+
+.kyc-rejection-reason {
+  color: #b91c1c;
+  padding: 12px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #fecaca;
+}
+
+/* Status Action Buttons */
+.kyc-status-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.kyc-dashboard-btn,
+.kyc-profile-btn,
+.kyc-listings-btn,
+.kyc-reupload-btn {
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.kyc-dashboard-btn {
+  background: #6b7280;
+  color: white;
+}
+
+.kyc-dashboard-btn:hover {
+  background: #4b5563;
+}
+
+.kyc-profile-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.kyc-profile-btn:hover {
+  background: #1d4ed8;
+}
+
+.kyc-listings-btn {
+  background: #10b981;
+  color: white;
+}
+
+.kyc-listings-btn:hover {
+  background: #059669;
+}
+
+.kyc-reupload-btn {
+  background: #ef4444;
+  color: white;
+}
+
+.kyc-reupload-btn:hover {
+  background: #dc2626;
+}
+
+/* Loading State */
+.kyc-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.kyc-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #2563eb;
+  border-radius: 50%;
+  animation: kyc-spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes kyc-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments for status cards */
+@media (max-width: 768px) {
+  .kyc-status-card {
+    padding: 24px 20px;
+    margin: 0 10px;
+  }
+  
+  .kyc-status-card h3 {
+    font-size: 20px;
+  }
+  
+  .kyc-status-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .kyc-dashboard-btn,
+  .kyc-profile-btn,
+  .kyc-listings-btn,
+  .kyc-reupload-btn {
+    width: 100%;
+  }
+  
+  .kyc-status-badge {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .kyc-container {
+    padding: 20px;
+  }
+  
+  .kyc-form {
+    padding: 20px;
+  }
+  
+  .kyc-form-row,
+  .kyc-upload-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .kyc-form-actions {
+    flex-direction: column;
+  }
+  
+  .kyc-submit-btn,
+  .kyc-cancel-btn {
+    width: 100%;
+  }
+}

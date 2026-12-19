@@ -1,0 +1,530 @@
+/* VendorCalendar.css - All classes prefixed with cal- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cal-bg-page: #f0f5fa;
+  --cal-card-bg: #ffffff;
+  --cal-primary-dark: #0f5499;
+  --cal-free-dark: #1b7e4b;
+  --cal-free-light: #e1f7ea;
+  --cal-blocked-dark: #bc3b2b;
+  --cal-blocked-light: #ffe9e4;
+  --cal-text-main: #1d3b4f;
+  --cal-soft-border: #dae2ec;
+  --cal-radius-card: 2rem;
+  --cal-shadow-sm: 0 15px 30px -12px rgba(0, 35, 60, 0.2);
+}
+
+
+
+.cal-dashboard {
+  /* max-width: 1300px; */
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* left card: calendar */
+.cal-card {
+  flex: 2 1 600px;
+  background: var(--cal-card-bg);
+  border-radius: var(--cal-radius-card);
+  box-shadow: var(--cal-shadow-sm);
+  padding: clamp(1.2rem, 4vw, 2rem);
+  transition: 0.2s;
+}
+
+/* right card: live schedule list */
+.cal-list-card {
+  flex: 1 1 300px;
+  background: var(--cal-card-bg);
+  border-radius: var(--cal-radius-card);
+  box-shadow: var(--cal-shadow-sm);
+  padding: 1.8rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 260px;
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.cal-header h2 {
+  font-weight: 600;
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cal-month-box {
+  display: flex;
+  align-items: center;
+  background: #edf3f9;
+  border-radius: 4rem;
+  padding: 0.3rem;
+}
+
+.cal-month-box button {
+  background: white;
+  border: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 3rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cal-primary-dark);
+  cursor: pointer;
+  border: 1px solid #cbdae7;
+  transition: 0.1s;
+}
+
+.cal-month-box button:hover {
+  background: var(--cal-primary-dark);
+  color: white;
+}
+
+.cal-current-month {
+  font-size: clamp(1.2rem, 3.5vw, 1.7rem);
+  min-width: 160px;
+  text-align: center;
+  color: #0f3d58;
+}
+
+.cal-legend {
+  display: flex;
+  gap: 1.5rem;
+  margin: 1rem 0 1.8rem 0.2rem;
+  flex-wrap: wrap;
+}
+
+.cal-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f7fafd;
+  padding: 0.3rem 1.2rem 0.3rem 0.7rem;
+  border-radius: 3rem;
+  border: 1px solid #d0dfed;
+}
+
+.cal-dot {
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 1.3rem;
+}
+
+.cal-dot.cal-free {
+  background: #a7e0c2;
+  border: 2px solid #1b7e4b;
+}
+
+.cal-dot.cal-blocked {
+  background: #fbc5ba;
+  border: 2px solid #bc3b2b;
+}
+
+/* calendar grid */
+.cal-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(4px, 1vw, 9px);
+  background: #f8fbfe;
+  padding: clamp(14px, 3vw, 22px);
+  border-radius: 2.5rem;
+  margin: 1.5rem 0 2rem;
+  border: 1px solid #d2e2f0;
+}
+
+.cal-weekday {
+  text-align: center;
+  font-weight: 600;
+  font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+  color: #3a6382;
+  text-transform: uppercase;
+  padding-bottom: 0.5rem;
+}
+
+.cal-day {
+  aspect-ratio: 1/1;
+  background: white;
+  border-radius: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: clamp(1rem, 4vw, 1.3rem);
+  cursor: pointer;
+  border: 2px solid #dee9f2;
+  transition: 0.1s;
+}
+
+.cal-day:active {
+  transform: scale(0.96);
+  background: #e7f0f9;
+}
+
+.cal-day.cal-selected {
+  border: 4px solid #0f5499;
+  background: #ecf5fe;
+  box-shadow: 0 0 0 2px white, 0 6px 12px rgba(20, 80, 140, 0.25);
+}
+
+.cal-day.cal-free {
+  background: var(--cal-free-light);
+  border-color: #2a9b64;
+}
+
+.cal-day.cal-blocked {
+  background: var(--cal-blocked-light);
+  border-color: #c74b36;
+  text-decoration: line-through 2px #ad3b28;
+}
+
+.cal-day.cal-empty {
+  background: #eef3f9;
+  border-color: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+.cal-day .cal-label {
+  font-size: clamp(0.5rem, 2vw, 0.68rem);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.15rem 0.3rem;
+  border-radius: 3rem;
+  margin-top: 0.1rem;
+  font-weight: 500;
+  color: #1f4968;
+  white-space: nowrap;
+}
+
+/* bottom action panel */
+.cal-action-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: #edf5fc;
+  padding: 1rem 1.5rem;
+  border-radius: 5rem;
+  margin-top: 0.5rem;
+}
+
+.cal-selected-badge {
+  background: white;
+  border-radius: 3rem;
+  padding: 0.6rem 1.4rem;
+  font-weight: 550;
+  color: var(--cal-primary-dark);
+  border: 1px solid #b9d3e9;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.cal-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.cal-btn {
+  border: none;
+  background: white;
+  padding: 0.7rem 1.4rem;
+  border-radius: 3rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #b7cfdf;
+  transition: 0.1s;
+}
+
+.cal-btn-free {
+  background: #daf1e2;
+  border-color: #259459;
+  color: #14643c;
+}
+
+.cal-btn-free:hover {
+  background: #c3e9d2;
+}
+
+.cal-btn-blocked {
+  background: #fde1d9;
+  border-color: #c1563f;
+  color: #942f1d;
+}
+
+.cal-btn-blocked:hover {
+  background: #fccfc2;
+}
+
+.cal-btn-reset {
+  background: #e7eef7;
+  border-color: #97b2cb;
+  color: #20587a;
+}
+
+/* right list styles */
+.cal-list-title {
+  font-size: 1.7rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0f3d58;
+}
+
+.cal-list-sub {
+  color: #54738f;
+  font-size: 0.95rem;
+  margin-bottom: 1.8rem;
+  border-bottom: 2px dashed #c7d9e9;
+  padding-bottom: 0.8rem;
+}
+
+.cal-schedule-scroll {
+  overflow-y: auto;
+  max-height: 750px;
+  padding-right: 5px;
+}
+
+.cal-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f9fcff;
+  border-radius: 60px;
+  padding: 0.7rem 1rem 0.7rem 1.2rem;
+  margin-bottom: 10px;
+  border: 1px solid #d9e6f2;
+  transition: 0.1s;
+  font-size: 1rem;
+}
+
+.cal-list-item:hover {
+  background: #e2f0fa;
+  border-color: #93b7d6;
+}
+
+.cal-item-date {
+  font-weight: 600;
+  color: #1c4e73;
+}
+
+.cal-item-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cal-status-badge {
+  padding: 0.3rem 1rem;
+  border-radius: 40px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cal-badge-free {
+  background: #daf1e2;
+  color: #14643c;
+}
+
+.cal-badge-blocked {
+  background: #fde1d9;
+  color: #942f1d;
+}
+
+.cal-empty-list {
+  color: #7f9bb5;
+  text-align: center;
+  padding: 2rem 0;
+  font-style: italic;
+}
+
+.cal-footer-note {
+  text-align: center;
+  color: #6b8ba5;
+  font-size: 0.8rem;
+  margin-top: 1.8rem;
+}
+
+@media (max-width: 750px) {
+  .cal-dashboard {
+    flex-direction: column;
+  }
+}
+
+/* Add these styles to your existing VendorCalendar.css file */
+
+/* Range selection styles */
+.cal-range-start {
+  border: 4px solid #0f5499 !important;
+  background: #e3f0ff !important;
+  border-radius: 30% !important;
+}
+
+.cal-range-end {
+  border: 4px solid #0f5499 !important;
+  background: #e3f0ff !important;
+  border-radius: 30% !important;
+}
+
+.cal-range-middle {
+  background: #e3f0ff !important;
+  border: 4px solid #0f5499 !important;
+  border-radius: 30% !important;
+}
+
+.cal-selected.cal-range-start,
+.cal-selected.cal-range-end,
+.cal-selected.cal-range-middle {
+  background: #e3f0ff !important;
+  border-radius: 30% !important;
+}
+
+/* Selection info panel */
+.cal-selection-info {
+  margin: 10px 0;
+  padding: 10px;
+  background: #f0f5fa;
+  border-radius: 30px;
+  text-align: center;
+  font-weight: 500;
+  color: #0f3d58;
+}
+
+/* Clear button style */
+.cal-btn-clear {
+  background: #e7eef7 !important;
+  border-color: #97b2cb !important;
+  color: #20587a;
+}
+
+.cal-btn-clear:hover {
+  background: #d5e2f0 !important;
+}
+
+/* Range dot in legend */
+.cal-dot.cal-range {
+  background: #0f5499;
+}
+
+/* Selected range text */
+.cal-range-text {
+  font-weight: 600;
+  color: #0f5499;
+}
+
+/* Disabled state for buttons */
+.cal-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Loading state */
+.cal-day.cal-saving {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Responsive adjustments for range selection */
+@media (max-width: 750px) {
+
+  .cal-range-start,
+  .cal-range-end,
+  .cal-range-middle {
+    border-width: 3px !important;
+  }
+
+  .cal-selection-info {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+}
+
+/* Animation for selection */
+.cal-day {
+  transition: all 0.2s ease;
+}
+
+.cal-day.cal-range-start,
+.cal-day.cal-range-end,
+.cal-day.cal-range-middle {
+  transition: all 0.2s ease;
+}
+
+/* Hover effect for range */
+.cal-day.cal-range-start:hover,
+.cal-day.cal-range-end:hover,
+.cal-day.cal-range-middle:hover {
+  transform: scale(0.98);
+  filter: brightness(0.95);
+}
+
+/* Tooltip style for selection hint */
+.cal-selection-hint {
+  font-size: 0.85rem;
+  color: #6b8ba5;
+  text-align: center;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* Selected badge when range is active */
+.cal-selected-badge.cal-range-active {
+  background: #0f5499;
+  color: white;
+  border-color: #0f5499;
+}
+
+/* Range indicator in list view */
+.cal-list-item.cal-range-item {
+  border-left: 4px solid #0f5499;
+}
+
+/* Multiple dates indicator */
+.cal-multi-date-badge {
+  background: #0f5499;
+  color: white;
+  border-radius: 20px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  margin-left: 5px;
+}
+
+.cal-day.cal-past {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f5f5f5;
+  border-color: #e0e0e0;
+  color: #b0b0b0;
+  pointer-events: none;
+}
+
+.cal-day.cal-past:hover {
+  transform: none;
+  background: #f5f5f5;
+}

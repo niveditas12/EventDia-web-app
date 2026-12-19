@@ -1,0 +1,529 @@
+
+        .eventdia-bug-report-reset {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        .eventdia-bug-report-body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        /* Container */
+        .eventdia-bug-report-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        /* Page Title */
+        .eventdia-bug-report-page-title {
+            text-align: center;
+            margin: 0 0 40px 0;
+            padding: 70px 10px;
+        }
+        
+        .eventdia-bug-report-title {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            word-wrap: break-word;
+        }
+        
+        .eventdia-bug-report-subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        
+        /* Main Layout */
+        .eventdia-bug-report-layout {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        
+        /* Form Section */
+        .eventdia-bug-report-form-section {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: left;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .eventdia-bug-report-form-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            flex-wrap: wrap;
+        }
+        
+        .eventdia-bug-report-form-icon {
+            font-size: 2rem;
+            color: #351450;
+            margin-right: 15px;
+            min-width: 40px;
+        }
+        
+        .eventdia-bug-report-form-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin: 5px 0;
+        }
+        
+        /* Form Elements */
+        .eventdia-bug-report-form-group {
+            margin-bottom: 25px;
+            width: 100%;
+        }
+        
+        .eventdia-bug-report-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            width: 100%;
+        }
+        
+        .eventdia-bug-report-required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+        
+        .eventdia-bug-report-input,
+        .eventdia-bug-report-select,
+        .eventdia-bug-report-textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+        
+        .eventdia-bug-report-input:focus,
+        .eventdia-bug-report-select:focus,
+        .eventdia-bug-report-textarea:focus {
+            outline: none;
+            border-color: #6a11cb;
+        }
+        
+        .eventdia-bug-report-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Improved Form Row for better spacing */
+        .eventdia-bug-report-form-row {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+        
+        .eventdia-bug-report-form-row .eventdia-bug-report-form-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        /* File Upload Styles */
+        .eventdia-bug-report-file-upload {
+            border: 2px dashed #c0c0c0;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            background-color: #f9f9f9;
+            transition: border-color 0.3s;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .eventdia-bug-report-file-upload.drag-over {
+            border-color: #6a11cb;
+            background-color: #f0e6ff;
+        }
+        
+        .eventdia-bug-report-file-upload-icon {
+            font-size: 3rem;
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+        
+        .eventdia-bug-report-file-upload-text {
+            margin-bottom: 15px;
+            color: #5d6d7e;
+            line-height: 1.5;
+        }
+        
+        .eventdia-bug-report-file-input {
+            display: none;
+        }
+        
+        .eventdia-bug-report-file-btn {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        
+        .eventdia-bug-report-file-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(106, 17, 203, 0.2);
+        }
+        
+        .eventdia-bug-report-file-list {
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .eventdia-bug-report-file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f0f4f8;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            flex-wrap: wrap;
+        }
+        
+        .eventdia-bug-report-file-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 200px;
+            flex-wrap: wrap;
+        }
+        
+        .eventdia-bug-report-file-icon {
+            color: #6a11cb;
+            flex-shrink: 0;
+        }
+        
+        .eventdia-bug-report-file-name {
+            font-weight: 500;
+            color: #2c3e50;
+            word-break: break-word;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .eventdia-bug-report-file-size {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        
+        .eventdia-bug-report-file-remove {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            flex-shrink: 0;
+        }
+        
+        .eventdia-bug-report-file-remove:hover {
+            background: #c0392b;
+        }
+        
+        /* Submit Button */
+        .eventdia-bug-report-submit-btn {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+        
+        .eventdia-bug-report-submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(106, 17, 203, 0.2);
+        }
+        
+        /* Info Sidebar */
+        .eventdia-bug-report-info-sidebar {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            align-self: flex-start;
+            text-align: left;
+        }
+        
+        .eventdia-bug-report-info-box {
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        
+        .eventdia-bug-report-info-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .eventdia-bug-report-info-icon {
+            color: #6a11cb;
+            flex-shrink: 0;
+        }
+        
+        .eventdia-bug-report-info-text {
+            color: #5d6d7e;
+            font-size: 1rem;
+            line-height: 1.5;
+            width: 100%;
+        }
+        
+        .eventdia-bug-report-info-list {
+            list-style: none;
+            width: 100%;
+        }
+        
+        .eventdia-bug-report-info-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+        
+        .eventdia-bug-report-info-item-icon {
+            color: #27ae60;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        
+        /* Messages */
+        .eventdia-bug-report-success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid #c3e6cb;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .eventdia-bug-report-success-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .eventdia-bug-report-error {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+            width: 100%;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1100px) {
+            .eventdia-bug-report-layout {
+                gap: 30px;
+            }
+            
+            .eventdia-bug-report-form-section,
+            .eventdia-bug-report-info-sidebar {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .eventdia-bug-report-layout {
+                flex-direction: column;
+            }
+            
+            .eventdia-bug-report-form-section,
+            .eventdia-bug-report-info-sidebar {
+                min-width: 100%;
+                width: 100%;
+            }
+            
+            .eventdia-bug-report-form-row .eventdia-bug-report-form-group {
+                min-width: calc(50% - 10px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .eventdia-bug-report-body {
+                padding: 15px;
+            }
+            
+            .eventdia-bug-report-title {
+                font-size: 2rem;
+            }
+            
+            .eventdia-bug-report-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .eventdia-bug-report-form-title {
+                font-size: 1.6rem;
+            }
+            
+            .eventdia-bug-report-form-section,
+            .eventdia-bug-report-info-sidebar {
+                padding: 20px;
+            }
+            
+            .eventdia-bug-report-form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .eventdia-bug-report-form-row .eventdia-bug-report-form-group {
+                min-width: 100%;
+                width: 100%;
+            }
+            
+            .eventdia-bug-report-form-group {
+                margin-bottom: 20px;
+            }
+            
+            .eventdia-bug-report-file-item {
+                flex-direction: row;
+            }
+            
+            .eventdia-bug-report-file-info {
+                min-width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .eventdia-bug-report-body {
+                padding: 10px;
+            }
+            
+            .eventdia-bug-report-container {
+                padding: 0;
+            }
+            
+            .eventdia-bug-report-title {
+                font-size: 1.8rem;
+            }
+            
+            .eventdia-bug-report-subtitle {
+                font-size: 1rem;
+            }
+            
+            .eventdia-bug-report-form-title {
+                font-size: 1.4rem;
+            }
+            
+            .eventdia-bug-report-form-section,
+            .eventdia-bug-report-info-sidebar {
+                padding: 15px;
+                border-radius: 10px;
+            }
+            
+            .eventdia-bug-report-form-header {
+                margin-bottom: 20px;
+            }
+            
+            .eventdia-bug-report-input,
+            .eventdia-bug-report-select,
+            .eventdia-bug-report-textarea {
+                padding: 12px;
+                font-size: 0.95rem;
+            }
+            
+            .eventdia-bug-report-file-upload {
+                padding: 20px 15px;
+            }
+            
+            .eventdia-bug-report-file-upload-icon {
+                font-size: 2.5rem;
+            }
+            
+            .eventdia-bug-report-file-btn {
+                padding: 10px 20px;
+                font-size: 0.95rem;
+            }
+            
+            .eventdia-bug-report-info-title {
+                font-size: 1.2rem;
+            }
+            
+            .eventdia-bug-report-submit-btn {
+                padding: 14px 24px;
+                font-size: 1rem;
+            }
+        }
+        
+        /* Ensure no overlapping on very small screens */
+        @media (max-width: 350px) {
+            .eventdia-bug-report-title {
+                font-size: 1.6rem;
+            }
+            
+            .eventdia-bug-report-form-title {
+                font-size: 1.3rem;
+            }
+            
+            .eventdia-bug-report-form-icon {
+                margin-right: 10px;
+                font-size: 1.8rem;
+            }
+            
+            .eventdia-bug-report-input,
+            .eventdia-bug-report-select,
+            .eventdia-bug-report-textarea {
+                padding: 10px;
+            }
+            
+            .eventdia-bug-report-file-name {
+                font-size: 0.9rem;
+            }
+        }

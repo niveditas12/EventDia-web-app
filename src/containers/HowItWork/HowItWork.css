@@ -1,0 +1,219 @@
+:root {
+    --primary-color: #351450;
+    --secondary-color: #b09061;
+    --accent-color: #009E9D;
+    --light-bg: #f8f5f0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-bg);
+}
+
+.playfair {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Custom animations */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.how-animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+.how-animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.how-animate-fade-in-up {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* Hero section */
+.how-hero-gradient {
+    background: linear-gradient(135deg, rgba(53, 20, 80, 0.9) 0%, rgba(176, 144, 97, 0.8) 100%);
+}
+
+/* Feature cards */
+.how-feature-card {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.how-feature-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+.how-feature-card:hover::before {
+    transform: translateX(0);
+}
+
+.how-feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Booking options */
+.how-booking-option {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.how-booking-option:hover {
+    border-color: var(--secondary-color);
+    transform: translateY(-5px);
+}
+
+/* Testimonial cards */
+.how-testimonial-card {
+    transition: all 0.3s ease;
+}
+
+.how-testimonial-card:hover {
+    transform: scale(1.03);
+}
+
+/* Button styles */
+.how-btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.how-btn-primary:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.how-btn-outline {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.how-btn-outline:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.how-btn-outline-white {
+    border: 2px solid var(--light-bg);
+    color: var(--light-bg);
+    transition: all 0.3s ease;
+}
+
+.how-btn-outline-white:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border: 2px solid var(--secondary-color);
+}
+
+/* Icon boxes */
+.how-icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    /* color: white; */
+}
+
+/* Navigation */
+.how-navbar {
+    transition: all 0.3s ease;
+    background: var(--light-bg);
+}
+
+.how-navbar.scrolled {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Problem/Solution sections */
+.how-problem-solution-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.how-problem-solution-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Vendor/Customer sections */
+.how-vendor-customer-card {
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.how-vendor-customer-card:hover {
+    border-left-color: var(--secondary-color);
+    background-color: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .how-hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .how-section-title {
+        font-size: 1.8rem;
+    }
+}
+

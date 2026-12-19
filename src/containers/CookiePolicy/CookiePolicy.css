@@ -1,0 +1,78 @@
+.cookie-policy-container {
+  min-height: 100vh;
+  background: #f5f7fb;
+  padding: 40px 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.cookie-policy-card {
+  background: #ffffff;
+  max-width: 1150px;
+  width: 100%;
+  padding: 32px 36px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  color: #1f2937;
+}
+
+.cookie-policy-card h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+.policy-meta {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+.cookie-policy-card h2 {
+  margin-top: 28px;
+  font-size: 20px;
+  color: #111827;
+}
+
+.cookie-policy-card p {
+  line-height: 1.7;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.cookie-policy-card ul {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+.cookie-policy-card li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.cookie-policy-card a {
+  color: #5b2ccf; /* Eventdia-style accent */
+  text-decoration: none;
+}
+
+.cookie-policy-card a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .cookie-policy-card {
+    padding: 24px 20px;
+  }
+
+  .cookie-policy-card h1 {
+    font-size: 26px;
+  }
+
+  .cookie-policy-card h2 {
+    font-size: 18px;
+  }
+}

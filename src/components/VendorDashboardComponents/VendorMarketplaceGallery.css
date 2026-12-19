@@ -1,0 +1,833 @@
+/* modern reset + system fonts */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.ven-dashboard {
+  background: #f2f5f9;
+  padding: 1rem;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+.ven-dashboard {
+  width: 100%;
+  background: white;
+  border-radius: 32px;
+  box-shadow: 0 20px 40px -10px rgba(0,20,50,0.15);
+  overflow: hidden;
+  transition: all 0.2s ease;
+  margin: 0 auto;
+}
+
+.ven-section {
+  padding: 1.5rem 2rem;
+}
+
+@media (max-width: 600px) {
+  .ven-section {
+    padding: 1.25rem 1.25rem;
+  }
+}
+
+.ven-page-header {
+  background: white;
+  border-bottom: 1px solid #e9eef3;
+}
+
+.ven-vendor-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.ven-vendor-title h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f1c34;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ven-vendor-title h1 i {
+  color: #2b6ef0;
+  font-size: 2rem;
+}
+
+.ven-badge-limit {
+  background: #eef3ff;
+  padding: 0.4rem 1.2rem;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.ven-business-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  color: #576f8b;
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+.ven-business-meta i {
+  width: 1.2rem;
+  color: #2b6ef0;
+}
+
+.ven-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  background: #f8fbfe;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ven-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: white;
+  padding: 1rem 1.25rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  transition: 0.2s;
+}
+
+.ven-stat-card:hover {
+  background: #f5f9ff;
+}
+
+.ven-stat-icon {
+  width: 46px;
+  height: 46px;
+  background: #eef3fc;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #1f3a76;
+}
+
+.ven-stat-content h4 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: #617b9b;
+}
+
+.ven-stat-content .ven-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0b1b36;
+}
+
+.ven-value small {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #7a8faa;
+  margin-left: 0.2rem;
+}
+
+@media (max-width: 640px) {
+  .ven-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .ven-stat-card {
+    padding: 0.9rem 1rem;
+  }
+}
+
+.ven-upload-card {
+  background: linear-gradient(145deg, #f2f8ff, #e9f1fe);
+  border: 2px dashed #a9c2f0;
+  border-radius: 28px;
+  margin: 0 2rem 1.5rem 2rem;
+  padding: 1.25rem 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  transition: 0.2s;
+}
+
+.ven-upload-card:hover {
+  background: #e2edff;
+  border-color: #2b6ef0;
+}
+
+.ven-upload-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ven-upload-info .ven-icon {
+  background: white;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #1d4ed8;
+  box-shadow: 0 10px 15px -5px #b1c9f0;
+}
+
+.ven-upload-text h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0a1a32;
+}
+
+.ven-upload-text p {
+  color: #345688;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ven-upload-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: auto;
+}
+
+.ven-file-picker {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 60px;
+  padding: 0.25rem 0.25rem 0.25rem 1.5rem;
+  box-shadow: 0 8px 14px rgba(0,45,100,0.08);
+  align-self: flex-end;
+}
+
+.ven-file-picker span {
+  font-weight: 500;
+  color: #1f3f72;
+  margin-right: 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* FIXED: Choose files button styles */
+.ven-choose-files-btn {
+  background: #0f1c34;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 0.7rem 1.7rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: 0.2s;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.ven-choose-files-btn:hover:not(:disabled) {
+  background: #1e3b6b;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 28, 52, 0.2);
+}
+
+.ven-choose-files-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.ven-choose-files-btn:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ven-hint {
+  margin-top: 0;
+  font-size: 0.85rem;
+  color: #345688;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: left;
+  justify-content: flex-start;
+  width: 100%;
+  align-self: flex-start;
+}
+
+@media (max-width: 700px) {
+  .ven-upload-card {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+    padding: 1.25rem;
+  }
+  .ven-file-picker {
+    width: 100%;
+    justify-content: space-between;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .ven-file-picker span {
+    background: white;
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+  }
+  .ven-choose-files-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.ven-gallery-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.ven-gallery-header h2 {
+  font-size: 1.4rem;
+  font-weight: 650;
+  color: #10233e;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ven-public-link-btn {
+  background: #eef3fc;
+  padding: 0.5rem 1.2rem;
+  border-radius: 40px;
+  color: #1f3c7a;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: 0.2s;
+}
+
+.ven-public-link-btn:hover {
+  background: #dde9ff;
+}
+
+.ven-image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.2rem;
+}
+
+@media (max-width: 440px) {
+  .ven-image-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ven-media-card {
+  background: white;
+  border-radius: 24px;
+  border: 1px solid #e6ecf4;
+  overflow: hidden;
+  transition: all 0.2s;
+  box-shadow: 0 8px 18px -8px rgba(0, 20, 40, 0.08);
+}
+
+.ven-media-card:hover {
+  transform: translateY(-3px);
+  border-color: #b9d1fd;
+  box-shadow: 0 18px 25px -10px rgba(25, 75, 150, 0.15);
+}
+
+.ven-thumb {
+  position: relative;
+  aspect-ratio: 1/1;
+  background: #eef2f7;
+}
+
+.ven-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ven-status-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 0.3rem 0.9rem;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  z-index: 2;
+}
+
+.ven-status-approved { background: #e1f9e8; color: #0a6b3f; }
+.ven-status-pending { background: #ffeedb; color: #a75800; }
+.ven-status-hold { background: #eaeef7; color: #2f4b8a; }
+.ven-status-rejected { background: #ffe7e7; color: #b81c34; }
+
+.ven-view-link {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  color: white;
+  padding: 0.3rem 0.9rem;
+  border-radius: 40px;
+  font-size: 0.7rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: 0.2s;
+}
+
+.ven-view-link:hover {
+  background: #0f1c34;
+}
+
+.ven-card-content {
+  padding: 0.9rem 0.9rem 1rem 0.9rem;
+}
+
+.ven-file-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  color: #5f7797;
+  margin-bottom: 0.7rem;
+  gap: 0.2rem;
+}
+
+.ven-file-details i {
+  margin-right: 0.2rem;
+}
+
+.ven-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+}
+
+.ven-btn {
+  border: none;
+  background: #f0f5fe;
+  padding: 0.35rem 1rem;
+  border-radius: 40px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #254073;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  transition: 0.2s;
+  border: 1px solid transparent;
+}
+
+.ven-btn i { font-size: 0.65rem; }
+
+.ven-btn:hover:not(:disabled) {
+  background: #dde7fd;
+  border-color: #a9c2f0;
+}
+
+.ven-btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.ven-btn-reupload {
+  background: #ffe7d5;
+  color: #9d4700;
+}
+
+.ven-btn-resubmit {
+  background: #ddebff;
+  color: #134098;
+}
+
+.ven-admin-feedback {
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.8rem;
+  background: #fafdff;
+  border-radius: 14px;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  border-left: 2px solid #cbd6e8;
+}
+
+.ven-admin-feedback.ven-warning { background: #fff9ef; border-left-color: #f9a25c; }
+.ven-admin-feedback.ven-error { background: #fff1f1; border-left-color: #e06b6b; }
+
+.ven-legend-box {
+  margin-top: 2rem;
+  background: #f6faff;
+  border-radius: 18px;
+  padding: 0.8rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.8rem;
+  color: #3a5670;
+}
+
+.ven-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #1e2f4b;
+  color: white;
+  padding: 0.8rem 1.8rem;
+  border-radius: 60px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(4px);
+  border: 1px solid #3b5b8c;
+  animation: ven-slideUp 0.3s ease;
+}
+
+@keyframes ven-slideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+/* Add to your VendorMarketplaceGallery.css */
+
+.ven-toast-error {
+  background-color: #dc2626;
+  border-color: #ef4444;
+}
+
+.ven-selected-files {
+  background: white;
+  border-radius: 16px;
+  padding: 1rem;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border: 1px solid #e2e8f0;
+  width: 100%;
+}
+
+.ven-selected-files-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.ven-selected-files-header span {
+  font-weight: 600;
+  color: #1f3f72;
+}
+
+.ven-selected-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ven-btn-clear {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.ven-btn-clear:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.ven-btn-save {
+  background: #2b6ef0;
+  color: white;
+}
+
+.ven-btn-save:hover:not(:disabled) {
+  background: #1a4fc4;
+}
+
+.ven-selected-files-list {
+  max-height: 150px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ven-selected-file-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.ven-selected-file-item i {
+  color: #2b6ef0;
+  font-size: 1rem;
+}
+
+.ven-file-name {
+  flex: 1;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ven-file-size {
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+/* Scrollbar styling */
+.ven-selected-files-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ven-selected-files-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.ven-selected-files-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.ven-selected-files-list::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Lightbox styles */
+.ven-lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.95);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ven-fadeIn 0.2s ease;
+}
+
+@keyframes ven-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ven-lightbox-container {
+  position: relative;
+  width: 90vw;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ven-lightbox-image-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ven-lightbox-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  animation: ven-zoomIn 0.2s ease;
+}
+
+@keyframes ven-zoomIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.ven-lightbox-close {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+  z-index: 10001;
+}
+
+.ven-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.ven-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+  z-index: 10001;
+}
+
+.ven-lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.ven-lightbox-prev {
+  left: -60px;
+}
+
+.ven-lightbox-next {
+  right: -60px;
+}
+
+.ven-lightbox-caption {
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  right: 0;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 0.9rem;
+}
+
+.ven-lightbox-filename {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 20px;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ven-lightbox-counter {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .ven-lightbox-close {
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  
+  .ven-lightbox-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  
+  .ven-lightbox-prev {
+    left: 10px;
+  }
+  
+  .ven-lightbox-next {
+    right: 10px;
+  }
+  
+  .ven-lightbox-caption {
+    bottom: 10px;
+    flex-direction: column;
+    gap: 5px;
+    align-items: flex-start;
+  }
+  
+  .ven-lightbox-filename {
+    max-width: 100%;
+  }
+}
